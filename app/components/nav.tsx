@@ -3,15 +3,19 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
-const navItems = {
+// Set hidden: false to show a link in the nav again
+const navItems: Record<string, { name: string; hidden?: boolean }> = {
   '/': {
     name: 'home',
+    hidden: true,
   },
   '/work': {
     name: 'work',
+    hidden: true,
   },
   '/experiments': {
     name: 'experiments',
+    hidden: true,
   },
   '/blog': {
     name: 'blog',
@@ -29,20 +33,25 @@ export function Navbar() {
           id="nav"
         >
           <div className="flex flex-row space-x-0 pr-10">
-            {Object.entries(navItems).map(([path, { name }]) => {
-              const isActive = pathname === path
-              return (
-                <Link
-                  key={path}
-                  href={path}
-                  className={`transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1 ${
-                    isActive ? 'border-b-[3px] border-neutral-900 dark:border-neutral-100' : ''
-                  }`}
-                >
-                  {name}
-                </Link>
-              )
-            })}
+            {Object.entries(navItems)
+              .filter(([, { hidden }]) => !hidden)
+              .map(([path, { name }]) => {
+                // While home is hidden, "/" shows the blog, so mark blog as active there
+                const isActive =
+                  pathname === path ||
+                  (path === '/blog' && pathname === '/' && navItems['/'].hidden)
+                return (
+                  <Link
+                    key={path}
+                    href={path}
+                    className={`transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1 ${
+                      isActive ? 'border-b-[3px] border-neutral-900 dark:border-neutral-100' : ''
+                    }`}
+                  >
+                    {name}
+                  </Link>
+                )
+              })}
           </div>
         </nav>
       </div>
