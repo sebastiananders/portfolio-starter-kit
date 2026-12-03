@@ -116,6 +116,25 @@ function Lightbox({
   )
 }
 
+// MDX drops expression props like width={1672}, so next/image often gets no size.
+// Without one it errors in dev; fall back to natural size, as it renders in production.
+function optimizedSize({
+  width,
+  height,
+  sizes,
+  style,
+}: React.ComponentProps<'img'>) {
+  const w = Number(width)
+  const h = Number(height)
+  if (w > 0 && h > 0) return { width: w, height: h }
+  return {
+    width: 0,
+    height: 0,
+    sizes: sizes ?? '100vw',
+    style: { width: 'auto', height: 'auto', ...style },
+  }
+}
+
 export function ZoomableImage({
   optimized = false,
   src,
@@ -158,6 +177,7 @@ export function ZoomableImage({
               React.ComponentProps<typeof Image>,
               'src' | 'alt' | 'className'
             >)}
+            {...optimizedSize(props)}
           />
         ) : (
           // eslint-disable-next-line @next/next/no-img-element
