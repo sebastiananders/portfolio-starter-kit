@@ -19,11 +19,16 @@ const navItems: Record<string, { name: string; hidden?: boolean }> = {
   },
   '/blog': {
     name: 'blog',
+    hidden: true,
   },
 }
 
 export function Navbar() {
   const pathname = usePathname()
+  const visibleItems = Object.entries(navItems).filter(([, { hidden }]) => !hidden)
+
+  // Nothing to show: hide the whole navigation
+  if (visibleItems.length === 0) return null
 
   return (
     <aside className="-ml-[8px] mb-16 tracking-tight">
@@ -33,25 +38,23 @@ export function Navbar() {
           id="nav"
         >
           <div className="flex flex-row space-x-0 pr-10">
-            {Object.entries(navItems)
-              .filter(([, { hidden }]) => !hidden)
-              .map(([path, { name }]) => {
-                // While home is hidden, "/" shows the blog, so mark blog as active there
-                const isActive =
-                  pathname === path ||
-                  (path === '/blog' && pathname === '/' && navItems['/'].hidden)
-                return (
-                  <Link
-                    key={path}
-                    href={path}
-                    className={`transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1 ${
-                      isActive ? 'border-b-[3px] border-neutral-900 dark:border-neutral-100' : ''
-                    }`}
-                  >
-                    {name}
-                  </Link>
-                )
-              })}
+            {visibleItems.map(([path, { name }]) => {
+              // While home is hidden, "/" shows the blog, so mark blog as active there
+              const isActive =
+                pathname === path ||
+                (path === '/blog' && pathname === '/' && navItems['/'].hidden)
+              return (
+                <Link
+                  key={path}
+                  href={path}
+                  className={`transition-all hover:text-neutral-800 dark:hover:text-neutral-200 flex align-middle relative py-1 px-2 m-1 ${
+                    isActive ? 'border-b-[3px] border-neutral-900 dark:border-neutral-100' : ''
+                  }`}
+                >
+                  {name}
+                </Link>
+              )
+            })}
           </div>
         </nav>
       </div>
