@@ -4,6 +4,7 @@ import { CustomMDX } from 'app/components/mdx'
 import { formatDate, getBlogPosts } from 'app/blog/utils'
 import { baseUrl } from 'app/sitemap'
 import { PostInteractions } from 'app/components/post-interactions'
+import { MarkAsRead } from 'app/components/read-status'
 
 function generateInitialLikes(slug: string): number {
   let hash = 0
@@ -113,6 +114,7 @@ export default function Blog({ params }) {
       <article className="prose">
         <CustomMDX source={post.content} />
       </article>
+      <MarkAsRead slug={post.slug} />
       <PostInteractions
         slug={post.slug}
         title={post.metadata.title}

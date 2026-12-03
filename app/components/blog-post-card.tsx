@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { formatDate } from '../lib/date-utils'
+import { ReadBadge } from './read-status'
 
 interface BlogPostCardProps {
   slug: string
@@ -42,6 +43,7 @@ export function BlogPostCard({
         {/* Date */}
         <p className="text-sm text-neutral-600 dark:text-neutral-400 mb-3">
           {formatDate(publishedAt, false)}
+          <ReadBadge slug={slug} />
         </p>
 
         {/* Preview */}
