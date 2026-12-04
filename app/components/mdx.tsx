@@ -49,6 +49,21 @@ function RoundedImage(props) {
   return <ZoomableImage optimized {...props} />
 }
 
+// Follows the visitor's light/dark setting: shows `light` or `dark`, only the visible one loads.
+// In a post: <ThemeImage light="/images/x-light.png" dark="/images/x-dark.png" alt="..." />
+function ThemeImage({ light, dark, alt, ...props }) {
+  return (
+    <>
+      <span className="block dark:hidden">
+        <ZoomableImage optimized src={light} alt={alt} {...props} />
+      </span>
+      <span className="hidden dark:block">
+        <ZoomableImage optimized src={dark} alt={alt} {...props} />
+      </span>
+    </>
+  )
+}
+
 function MarkdownImage(props) {
   return <ZoomableImage {...props} />
 }
@@ -113,6 +128,7 @@ let components = {
   h5: createHeading(5),
   h6: createHeading(6),
   Image: RoundedImage,
+  ThemeImage,
   img: MarkdownImage,
   YouTube,
   a: CustomLink,
