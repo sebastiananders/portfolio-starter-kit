@@ -7,7 +7,7 @@ const linkClassName =
   'underline decoration-neutral-400 underline-offset-2 transition-colors hover:text-neutral-900 hover:decoration-neutral-900 dark:decoration-neutral-600 dark:hover:text-neutral-100 dark:hover:decoration-neutral-100'
 
 const name = 'Sebastian Anders'
-const portrait = { src: '/images/seb.jpg', alt: 'Portrait of Sebastian Anders' }
+const portrait = { src: '/images/sebastian.jpg', alt: 'Portrait of Sebastian Anders' }
 
 export function AboutCard() {
   // Mobile: once the portrait and name scroll out of view, show the compact bar
